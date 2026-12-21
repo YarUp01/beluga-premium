@@ -1,0 +1,37 @@
+backend:
+  name: github
+  repo: YarUp01/beluga-premium
+  branch: main
+  # Для входа потребуется настроить OAuth-приложение и серверный OAuth endpoint.
+  base_url: https://YOUR-OAUTH-WORKER.example.com
+  auth_endpoint: auth
+media_folder: "uploads"
+public_folder: "/uploads"
+site_url: https://YOUR-PAGES-SITE.pages.dev
+display_url: https://YOUR-PAGES-SITE.pages.dev
+locale: "ru"
+collections:
+  - name: "products"
+    label: "Товары"
+    label_singular: "Товар"
+    files:
+      - name: "catalog"
+        label: "Каталог товаров"
+        file: "content/products.json"
+        format: "json"
+        fields:
+          - label: "Позиции каталога"
+            name: "items"
+            widget: "list"
+            fields:
+              - {label: "Название", name: "title", widget: "string"}
+              - {label: "Категория", name: "category", widget: "string"}
+              - {label: "Цена", name: "price", widget: "string", required: false}
+              - {label: "Описание", name: "description", widget: "text"}
+              - {label: "Производитель", name: "producer", widget: "string", required: false}
+              - {label: "Вес", name: "weight", widget: "string", required: false}
+              - {label: "Состав", name: "composition", widget: "text", required: false}
+              - {label: "Страна происхождения", name: "origin", widget: "string", required: false}
+              - {label: "Условия хранения", name: "storage", widget: "string", required: false}
+              - {label: "Фотография", name: "image", widget: "image", required: false}
+              - {label: "Наличие", name: "available", widget: "string", required: false}
